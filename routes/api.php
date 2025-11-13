@@ -27,7 +27,9 @@ Route::controller(AuthController::class)->group(function(){
 Route::middleware('auth:sanctum')->group(function () {
     //all route admin
     Route::prefix('admin')->name('admin.')->group(function () {
-        Route::get('/search', [AdminController::class, 'searchcourse'])->name('search.searchcourse');
+        Route::get('/search', [AdminController::class, 'searchall'])->name('search.searchall');
+        Route::get('/class', [StudentsController::class,'getclass'])->name('class.getclass');
+        // Route::get('/search', [AdminController::class, 'searchclasses'])->name('search.searchclasses');
 });
 
     Route::prefix('user')->name('user.')->group(function () {

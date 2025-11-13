@@ -10,9 +10,18 @@ class AdminController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function searchcourse(Request $request)
+    public function searchall(Request $request)
     {
-          $classes = DB::table('tb_classes')->get();
+        $course = $request->query('course');
+        $time = $request->query('time');
+        $query = DB::table('tb_Classes');
+        if (!empty($course)) {
+            $query->where('Course', 'like', "%{$course}%");
+        }
+         if (!empty($time)) {
+            $query->where('time', 'like', "%{$time}%");
+        }
+        $classes = $query->get();
         return response()->json([
             'status' => 200,
             'message' => 'Classes retrieved successfully.',
@@ -24,9 +33,13 @@ class AdminController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function searchclasses(Request $request)
     {
-        //
+     return response()->json([
+            'status' => 200,
+            'message' => 'Classes test route retrieved successfully.',
+            // 'data' => $classes
+        ]);
     }
 
     /**
